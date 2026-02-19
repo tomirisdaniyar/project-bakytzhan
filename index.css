@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.video-hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.video-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.video-content h4 {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.video-content h1 {
+    font-size: 60px;
+    margin: 20px 0;
+}
+
+.video-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.shop-btn {
+    background: #0077da;
+    color: white;
+    padding: 15px 40px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background: #005bb5;
+    transform: scale(1.05);
+}
+
+
+
+
+.wishlist-toast{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#111;
+  color:#fff;
+  padding:14px 20px;
+  border-radius:10px;
+  font-size:14px;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(20px);
+  transition:.3s;
+  z-index:2000;
+}
+
+.wishlist-toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.character-card .heart{
+  transition:transform .2s;
+}
+.character-card .heart.active{
+  transform:scale(1.3);
+}

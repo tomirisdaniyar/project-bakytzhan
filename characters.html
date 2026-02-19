@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Disney Characters | Disney Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter, Arial, sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#111;
+}
+
+
+.characters-hero{
+  position:relative;
+  height:80vh;          
+  min-height:520px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  text-align:center;
+}
+
+
+.hero-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(10,108,255,0.75),
+    rgba(0,58,143,0.75)
+  );
+  z-index:1;
+}
+
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:800px;
+  padding:20px;
+}
+
+.characters-hero h1{
+  font-size:56px;
+  font-weight:600;
+}
+
+.characters-hero p{
+  margin-top:16px;
+  font-size:20px;
+  opacity:0.95;
+}
+
+
+.filter-bar{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin:50px 0;
+}
+
+.filter-bar button{
+  padding:10px 22px;
+  border-radius:999px;
+  border:1px solid #0a6cff;
+  background:#fff;
+  color:#0a6cff;
+  font-size:14px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.filter-bar button.active,
+.filter-bar button:hover{
+  background:#0a6cff;
+  color:#fff;
+}
+
+
+.characters{
+  max-width:1200px;
+  margin:0 auto 100px;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:40px;
+}
+
+.character-card{
+  position:relative;
+  text-align:center;
+}
+
+.character-card img{
+  width:100%;
+  height:260px;
+  object-fit:contain;
+}
+
+
+.character-card .heart{
+  position:absolute;
+  top:14px;
+  right:14px;
+  font-size:22px;
+  cursor:pointer;
+  color:#aaa;
+  transition:.3s;
+}
+.character-card .heart.active{
+  color:#e60023;
+}
+
+
+.character-card h3{
+  margin-top:14px;
+  font-size:16px;
+  font-weight:500;
+}
+
+.character-card span{
+  font-size:14px;
+  color:#666;
+}
+
+
+.quick-btn{
+  margin-top:14px;
+  padding:10px 26px;
+  border-radius:999px;
+  border:1px solid #0a6cff;
+  background:#fff;
+  color:#0a6cff;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.quick-btn:hover{
+  background:#0a6cff;
+  color:#fff;
+}
+
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:1000;
+}
+
+.modal-box{
+  background:#fff;
+  width:900px;
+  max-width:95%;
+  margin:80px auto;
+  padding:40px;
+  display:flex;
+  gap:40px;
+  border-radius:16px;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:24px;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.modal-box img{
+  width:360px;
+  object-fit:contain;
+}
+
+.modal-info h2{
+  font-size:28px;
+  font-weight:600;
+}
+
+.modal-info p{
+  margin:14px 0;
+  color:#555;
+  line-height:1.6;
+}
+
+.add-btn{
+  margin-top:20px;
+  width:100%;
+  padding:16px;
+  border-radius:999px;
+  border:none;
+  background:#0a6cff;
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+@media(max-width:900px){
+  .characters{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .modal-box{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+}
+
+.disney-footer{
+  background:#fff;
+  padding:50px 80px 30px;
+  border-top:1px solid #eee;
+  font-family: Arial, sans-serif;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr repeat(4,1fr);
+  gap:40px;
+}
+
+.footer-grid h4{
+  font-size:15px;
+  margin-bottom:12px;
+}
+
+.footer-grid a{
+  display:block;
+  font-size:14px;
+  color:#333;
+  text-decoration:none;
+  margin-bottom:8px;
+}
+
+.footer-grid a:hover{ text-decoration:underline }
+
+.footer-signup p{
+  font-size:14px;
+  margin-bottom:14px;
+}
+
+.footer-btn{
+  background:#0a6cff;
+  color:#fff;
+  border:none;
+  padding:12px 22px;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.footer-socials{
+  display:flex;
+  gap:16px;
+  margin-top:18px;
+}
+
+.footer-socials a{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #d0d7e2;
+  transition:0.25s;
+}
+
+.footer-socials img{
+  width:18px;
+  height:18px;
+  filter:invert(32%) sepia(6%) saturate(160%) hue-rotate(180deg);
+}
+
+.footer-socials a:hover{
+  background:#0a6cff;
+  border-color:#0a6cff;
+}
+
+.footer-socials a:hover img{
+  filter:invert(1);
+}
+.footer-bottom{
+  margin-top:40px;
+  font-size:12px;
+  color:#666;
+}
+
+
+.signup-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.signup-modal.active{ display:flex }
+
+.signup-box{
+  background:#fff;
+  width:420px;
+  border-radius:18px;
+  padding:30px;
+  text-align:center;
+}
+
+
+.checkbox-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  margin:14px 0 20px;
+}
+
+
+#signupSubmit:disabled{
+  background:#cfd8e3;
+  cursor:not-allowed;
+}
+.signup-main-btn{
+  width:100%;
+  padding:14px;
+  border-radius:999px;
+  background:#0a6cff;
+  color:#fff;
+  border:none;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.close-modal{
+  position:absolute;
+  top:20px;
+  right:24px;
+  font-size:26px;
+  cursor:pointer;
+}
+
+
+#emailInput{
+  width:100%;
+  padding:16px 18px;
+  font-size:16px;
+  border-radius:10px;
+  border:1px solid #cfd8e3;
+  outline:none;
+  margin-bottom:14px;
+  transition:0.2s;
+}
+
+#emailInput:focus{
+  border-color:#0a6cff;
+  box-shadow:0 0 0 2px rgba(10,108,255,0.15);
+}
+
+#emailInput::placeholder{
+  color:#8b96a8;
+}
+
+.wishlist-toast{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#111;
+  color:#fff;
+  padding:14px 20px;
+  border-radius:10px;
+  font-size:14px;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(20px);
+  transition:.3s;
+  z-index:2000;
+}
+
+.wishlist-toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* heart animation */
+.character-card .heart{
+  transition:transform .2s;
+}
+.character-card .heart.active{
+  transform:scale(1.3);
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="top-bar">
+  <span>Free Delivery over £75 • Free Returns</span>
+</div>
+
+
+<header class="ds-header">
+
+  <div class="ds-header-top">
+    <div class="ds-left">
+      <a href="#">Disney+</a>
+      <a href="#">Store Locator</a>
+      <a href="#">Help</a>
+      <a href="#">Check Order Status</a>
+    </div>
+
+    <div class="ds-logo">
+      Disney<span>store</span>
+    </div>
+
+    <div class="ds-right">
+      <a href="#" id="openSignupHeader">Log In | Sign Up</a>
+      <a href="#">♡</a>
+      <a href="shop.html">🛍 My Bag</a>
+    </div>
+  </div>
+
+  <nav class="ds-nav">
+    <a href="index.html">HOME</a>
+    <a href="shop.html">SHOP</a>
+    <a href="characters.html">CHARACTERS</a>
+
+    <div class="ds-search">
+      <input type="text" placeholder="Search">
+    </div>
+  </nav>
+
+</header>
+
+<!-- HERO -->
+<section class="characters-hero">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="video2.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Disney Characters</h1>
+    <p>Meet your favorite heroes, princesses & legends ✨</p>
+  </div>
+</section>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">×</span>
+    <img id="modalImg">
+    <div class="modal-info">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button class="add-btn">Add to Favorites</button>
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="active" onclick="filterCharacters('all')">All</button>
+  <button onclick="filterCharacters('princess')">Princesses</button>
+  <button onclick="filterCharacters('hero')">Heroes</button>
+</div>
+
+
+<section class="characters">
+
+  <div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="Buzz Lightyear.jpeg">
+  <h3>Buzz Lightyear</h3>
+  <span>Toy Story</span>
+  <button class="quick-btn" onclick="openModal('Buzz Lightyear','To infinity and beyond!','https://i.imgur.com/qN9E1eF.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="Woody.jpeg">
+  <h3>Woody</h3>
+  <span>Toy Story</span>
+  <button class="quick-btn" onclick="openModal('Woody','Loyal sheriff and leader','https://i.imgur.com/Qv0nH1p.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="princess">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="ariel.jpeg">
+  <h3>Ariel</h3>
+  <span>The Little Mermaid</span>
+  <button class="quick-btn" onclick="openModal('Ariel','Dreams of the human world','https://i.imgur.com/1qg7J9m.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="princess">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="rapunzel.jpeg">
+  <h3>Rapunzel</h3>
+  <span>Tangled</span>
+  <button class="quick-btn" onclick="openModal('Rapunzel','Magical golden hair','https://i.imgur.com/VyGZ7Rk.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="simba.jpeg">
+  <h3>Simba</h3>
+  <span>The Lion King</span>
+  <button class="quick-btn" onclick="openModal('Simba','Future king of Pride Rock','https://i.imgur.com/b6VnGxV.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="iron.jpeg">
+  <h3>Iron Man</h3>
+  <span>Marvel</span>
+  <button class="quick-btn" onclick="openModal('Iron Man','Genius billionaire hero','https://i.imgur.com/XZyJ4zK.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="captain.jpeg">
+  <h3>Captain America</h3>
+  <span>Marvel</span>
+  <button class="quick-btn" onclick="openModal('Captain America','The first Avenger','https://i.imgur.com/Zy3E5Nq.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="bullseye.jpeg">
+  <h3>Bullseye</h3>
+  <span>Toy Story</span>
+  <button class="quick-btn" onclick="openModal('Bullseye','Woody’s loyal horse','https://i.imgur.com/4M34hi2.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="princess">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="jas.jpeg">
+  <h3>Jasmine</h3>
+  <span>Aladdin</span>
+  <button class="quick-btn" onclick="openModal('Jasmine','Princess of Agrabah','https://i.imgur.com/yYq6Y6Q.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="olaf.jpeg">
+  <h3>Olaf</h3>
+  <span>Frozen</span>
+  <button class="quick-btn" onclick="openModal('Olaf','Warm hugs specialist','https://i.imgur.com/9YQZ0ZC.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="hero">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="stich.jpeg">
+  <h3>Stitch</h3>
+  <span>Lilo & Stitch</span>
+  <button class="quick-btn" onclick="openModal('Stitch','Experiment 626','https://i.imgur.com/6qZt8vP.png')">Quick View</button>
+</div>
+
+<div class="character-card" data-type="princess">
+  <span class="heart" onclick="toggleHeart(this)">♥</span>
+  <img src="belle.jpeg">
+  <h3>Belle</h3>
+  <span>Beauty and the Beast</span>
+  <button class="quick-btn" onclick="openModal('Belle','Lover of books','https://i.imgur.com/LbZJ9sA.png')">Quick View</button>
+</div>
+</section>
+
+
+
+<footer class="disney-footer">
+  <div class="footer-grid">
+
+    <div class="footer-signup">
+      <p>Sign up for our emails to get the inside scoop on special offers and new products.</p>
+      <button class="footer-btn" id="openSignup">Sign up</button>
+
+      <div class="footer-socials">
+  <a href="https://www.facebook.com/DisneyStore" target="_blank" aria-label="Facebook">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg">
+  </a>
+
+  <a href="https://www.instagram.com/disneystore" target="_blank" aria-label="Instagram">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg">
+  </a>
+
+  <a href="https://twitter.com/DisneyStore" target="_blank" aria-label="X">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg">
+  </a>
+
+  <a href="https://www.pinterest.com/disneystore" target="_blank" aria-label="Pinterest">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/pinterest.svg">
+  </a>
+
+  <a href="https://www.youtube.com/@DisneyStore" target="_blank" aria-label="YouTube">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg">
+  </a>
+</div>
+    </div>
+
+    <div>
+      <h4>Characters</h4>
+      <a href="#">Parks</a>
+      <a href="#">Disney</a>
+      <a href="#">Pixar</a>
+      <a href="#">Star Wars</a>
+      <a href="#">Marvel</a>
+    </div>
+
+    <div>
+      <h4>Guest Support</h4>
+      <a href="#">Order Tracking</a>
+      <a href="#">Return / Exchange</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Account Info</a>
+    </div>
+
+    <div>
+      <h4>Disney Gift Cards</h4>
+      <a href="#">Affiliate Program</a>
+      <a href="#">About Disney Store</a>
+      <a href="#">Personalization Shop</a>
+    </div>
+
+    <div>
+      <h4>D23</h4>
+      <a href="#">Careers</a>
+      <a href="#">Site Map</a>
+      <a href="#">Sale</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © Disney, All Rights Reserved |
+    <a href="#">Terms of Use</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<div class="signup-modal" id="signupModall">
+  <div class="signup-box">
+    <span class="close-modal" id="closeSignup">×</span>
+
+    <h2>Stay in touch!</h2>
+    <p>Subscribe to the following updates and you won't miss a thing.</p>
+
+    <input type="email" id="emailInput" placeholder="Email address">
+
+<label class="checkbox-row">
+  <input type="checkbox" id="termsCheck">
+  <span>I agree to receive emails from Disney Store</span>
+</label>
+
+<button id="signupSubmit" class="signup-main-btn" disabled>
+  Sign up
+</button>
+  </div>
+</div>
+<div class="wishlist-toast" id="wishlistToast">
+  Added to Wishlist ❤️
+</div>
+<script>
+function toggleHeart(el){
+  el.classList.toggle("active");
+}
+
+function openModal(title,text,img){
+  document.getElementById("modal").style.display="block";
+  modalTitle.innerText=title;
+  modalText.innerText=text;
+  modalImg.src=img;
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+function filterCharacters(type){
+  document.querySelectorAll(".filter-bar button").forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+
+  document.querySelectorAll(".character-card").forEach(card=>{
+    card.style.display = (type==="all" || card.dataset.type===type) ? "block" : "none";
+  });
+}
+
+
+const openBtn = document.getElementById("openSignup");
+const closeBtn = document.getElementById("closeSignup");
+const modal = document.getElementById("signupModall");
+
+const emailInput = document.getElementById("emailInput");
+const termsCheck = document.getElementById("termsCheck");
+const submitBtn = document.getElementById("signupSubmit");
+
+/* OPEN MODAL */
+openBtn.addEventListener("click", () => {
+  modal.classList.add("active");
+});
+
+/* CLOSE MODAL */
+closeBtn.addEventListener("click", () => {
+  modal.classList.remove("active");
+});
+
+/* CLOSE BY CLICK OUTSIDE */
+modal.addEventListener("click", e => {
+  if(e.target === modal){
+    modal.classList.remove("active");
+  }
+});
+
+/* ENABLE / DISABLE BUTTON */
+function checkForm(){
+  if(emailInput.value.trim() !== "" && termsCheck.checked){
+    submitBtn.disabled = false;
+  } else {
+    submitBtn.disabled = true;
+  }
+}
+
+emailInput.addEventListener("input", checkForm);
+termsCheck.addEventListener("change", checkForm);
+
+
+
+
+function toggleHeart(el){
+  el.classList.toggle("active");
+
+  const toast = document.getElementById("wishlistToast");
+
+  if(el.classList.contains("active")){
+    toast.innerText = "Added to Wishlist ❤️";
+  }else{
+    toast.innerText = "Removed from Wishlist 🤍";
+  }
+
+  toast.classList.add("show");
+
+  setTimeout(()=>{
+    toast.classList.remove("show");
+  },2000);
+}
+</script>
+
+</body>
+</html>

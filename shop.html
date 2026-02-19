@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Disney Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top-bar">
+    Free Delivery over £75 • Free Returns
+</div>
+
+<!-- HEADER -->
+<header class="ds-header">
+    <div class="ds-header-top">
+        <div class="ds-left">
+            <a href="#">Disney+</a>
+            <a href="#">Store Locator</a>
+            <a href="#">Help</a>
+            <a href="#">Check Order Status</a>
+        </div>
+
+        <div class="ds-logo">Disney<span>store</span></div>
+
+        <div class="ds-right">
+            <a href="#" id="openSignupHeader">Log In | Sign Up</a>
+            <a href="#">♡</a>
+            <a href="#" onclick="openCart()">🛍 My Bag</a>
+        </div>
+    </div>
+
+    <nav class="ds-nav">
+       <a href="index.html">HOME</a>
+    <a href="shop.html">SHOP</a>
+    <a href="characters.html">CHARACTERS</a>
+
+
+        <div class="ds-search">
+  <input 
+    type="text" 
+    id="searchInput"
+    placeholder="Search"
+    oninput="toggleClear()"
+    onclick="openSearch()"
+  >
+  <span class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</span>
+
+  <!-- dropdown -->
+  <div class="search-dropdown" id="searchDropdown">
+    <p class="search-title">Popular Searches</p>
+    <a href="#">Stitch</a>
+    <a href="#">Princess Dresses</a>
+    <a href="#">Marvel</a>
+    <a href="#">Star Wars</a>
+  </div>
+</div>
+    </nav>
+</header>
+
+<h2 class="section-title">
+Our Best Selling Toys & Fancy Dress Costumes
+</h2>
+
+
+<div class="products">
+
+    <div class="card"
+        data-title="Woody Interactive Talking Action Figure"
+        data-price="36"
+        data-img="woody1.webp"
+        data-gallery="/woody2.webp,/woody3.webp,/woody4.webp">
+
+        <span class="badge">BESTSELLER</span>
+        <span class="heart" onclick="toggleWish(this)">♡</span>
+
+        <img src="woody1.webp" alt="Woody">
+
+        <p>Woody Interactive Talking Action Figure</p>
+        <div class="price">£36.00</div>
+
+        <button class="quick-btn">Quick Shop</button>
+    </div>
+    <!-- CARD 2 -->
+<div class="card"
+ data-title="Buzz Lightyear Interactive Talking Action Figure"
+ data-price="36"
+ data-img="buzz2.webp"
+ data-gallery="buzz1.webp,buzz3.webp,buzz4.webp">
+
+    <img src="buzz2.webp">
+    <span class="badge">BESTSELLER</span>
+    <span class="heart" onclick="toggleWish(this)">♡</span>
+
+    <p>Buzz Lightyear Interactive Talking Action Figure, Toy Story</p>
+    <div class="price">£36.00</div>
+
+    <button class="quick-btn">Quick Shop</button>
+</div>
+
+<!-- CARD 3 -->
+<div class="card"
+ data-title="Jessie Interactive Talking Action Figure"
+ data-price="36"
+ data-img="jessie1.webp"
+ data-gallery="jessie2.webp,jessie3.webp,jessie4.webp">
+
+    <img src="jessie1.webp">
+    <span class="badge">BESTSELLER</span>
+    <span class="heart" onclick="toggleWish(this)">♡</span>
+
+    <p>Jessie Interactive Talking Action Figure, Toy Story</p>
+    <div class="price">£36.00</div>
+
+    <button class="quick-btn">Quick Shop</button>
+</div>
+
+<!-- CARD 4 -->
+<div class="card"
+ data-title="Bullseye Toy Story Figure"
+ data-price="32"
+ data-img="bull1.webp"
+ data-gallery="bulll3.webp,bull2.webp">
+
+    <img src="bull1.webp">
+    <span class="badge">BESTSELLER</span>
+    <span class="heart" onclick="toggleWish(this)">♡</span>
+
+    <p>Bullseye Figure, Toy Story</p>
+    <div class="price">£32.00</div>
+
+    <button class="quick-btn">Quick Shop</button>
+</div>
+
+<!-- CARD 5 -->
+<div class="card"
+ data-title="Slinky Dog Talking Action Figure – Toy Story"
+ data-price="39.99"
+ data-img="dog1,webp"
+ data-gallery="dog2.webp,dog3.webp">
+
+    <img src="dog1.webp">
+    <span class="badge">NEW</span>
+    <span class="heart" onclick="toggleWish(this)">♡</span>
+
+    <p>Woody Sheriff Hat for Kids</p>
+    <div class="price">£18.00</div>
+
+    <button class="quick-btn">Quick Shop</button>
+</div>
+
+<!-- CARD 6 -->
+<div class="card"
+ data-title="Rex Interactive Talking Action Figure – Toy Story – 12''"
+ data-price="28"
+ data-img="rex1.webp"
+ data-gallery="rex2.webp,rex3.webp">
+
+    <img src="rex1.webp">
+    <span class="badge">BESTSELLER</span>
+    <span class="heart" onclick="toggleWish(this)">♡</span>
+
+    <p>Buzz Lightyear Space Ranger Blaster</p>
+    <div class="price">£28.00</div>
+
+    <button class="quick-btn">Quick Shop</button>
+</div>
+
+<!-- CARD 7 -->
+<div class="card"
+ data-title="Toy Story Alien Interactive Talking Action Figure Set – 7"
+ data-price="45"
+ data-img="alien1.webp"
+ data-gallery="alien2.webp,alien3.alien5.webp">
+
+    <img src="alien1.webp">
+    <span class="badge">EXCLUSIVE</span>
+    <span class="heart" onclick="toggleWish(this)">♡</span>
+
+    <p>Toy Story Plush Figures Set</p>
+    <div class="price">£45.00</div>
+
+    <button class="quick-btn">Quick Shop</button>
+</div>
+
+<!-- CARD 8 -->
+<div class="card"
+ data-title="Forky Interactive Talking Action Figure – Toy Story – 7'
+"
+ data-price="22"
+ data-img="forky1.webp"
+ data-gallery="forky2.webp,forky3.webp">
+
+    <img src="forky1.webp">
+    <span class="badge">NEW</span>
+    <span class="heart" onclick="toggleWish(this)">♡</span>
+
+    <p>Forky Talking Plush Toy, Toy Story</p>
+    <div class="price">£22.00</div>
+
+    <button class="quick-btn">Quick Shop</button>
+</div>
+
+
+</div>
+
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <span class="close" onclick="closeModal()">×</span>
+
+        <img class="modal-main-img" src="">
+
+        <div class="modal-info">
+            <h2></h2>
+            <p class="price"></p>
+
+            <div class="qty">
+                <button onclick="decrease()">-</button>
+                <span id="count">1</span>
+                <button onclick="increase()">+</button>
+            </div>
+
+            <button class="add-btn" onclick="addToCart()">
+                Add to Bag
+            </button>
+
+            <div class="thumbs"></div>
+        </div>
+    </div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h3>My Bag (<span id="cartCount">0</span>)</h3>
+        <span class="cart-close" onclick="closeCart()">×</span>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+
+    </div>
+
+    <div class="cart-footer">
+        <div class="cart-subtotal">
+            <span>Subtotal</span>
+            <strong id="cartTotal">£0.00</strong>
+        </div>
+
+        <button class="cart-btn primary">View Full Bag</button>
+        <button class="cart-btn secondary" onclick="closeCart()">Continue Shopping</button>
+    </div>
+
+</div>
+
+<footer class="disney-footer">
+  <div class="footer-grid">
+
+    <div class="footer-signup">
+      <p>Sign up for our emails to get the inside scoop on special offers and new products.</p>
+      <button class="footer-btn" id="openSignup">Sign up</button>
+
+      <div class="footer-socials">
+  <a href="https://www.facebook.com/DisneyStore" target="_blank" aria-label="Facebook">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg">
+  </a>
+
+  <a href="https://www.instagram.com/disneystore" target="_blank" aria-label="Instagram">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg">
+  </a>
+
+  <a href="https://twitter.com/DisneyStore" target="_blank" aria-label="X">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg">
+  </a>
+
+  <a href="https://www.pinterest.com/disneystore" target="_blank" aria-label="Pinterest">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/pinterest.svg">
+  </a>
+
+  <a href="https://www.youtube.com/@DisneyStore" target="_blank" aria-label="YouTube">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg">
+  </a>
+</div>
+    </div>
+
+    <div>
+      <h4>Characters</h4>
+      <a href="#">Parks</a>
+      <a href="#">Disney</a>
+      <a href="#">Pixar</a>
+      <a href="#">Star Wars</a>
+      <a href="#">Marvel</a>
+    </div>
+
+    <div>
+      <h4>Guest Support</h4>
+      <a href="#">Order Tracking</a>
+      <a href="#">Return / Exchange</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Account Info</a>
+    </div>
+
+    <div>
+      <h4>Disney Gift Cards</h4>
+      <a href="#">Affiliate Program</a>
+      <a href="#">About Disney Store</a>
+      <a href="#">Personalization Shop</a>
+    </div>
+
+    <div>
+      <h4>D23</h4>
+      <a href="#">Careers</a>
+      <a href="#">Site Map</a>
+      <a href="#">Sale</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © Disney, All Rights Reserved |
+    <a href="#">Terms of Use</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<div class="signup-modal" id="signupModall">
+  <div class="signup-box">
+    <span class="close-modal" id="closeSignup">×</span>
+
+    <h2>Stay in touch!</h2>
+    <p>Subscribe to the following updates and you won't miss a thing.</p>
+
+    <input type="email" id="emailInput" placeholder="Email address">
+
+<label class="checkbox-row">
+  <input type="checkbox" id="termsCheck">
+  <span>I agree to receive emails from Disney Store</span>
+</label>
+
+<button id="signupSubmit" class="signup-main-btn" disabled>
+  Sign up
+</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
